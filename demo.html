@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support ticket triage | FUTURE_ML_02</title>
+<style>:root{--ink:#122d3b;--muted:#506573;--deep:#125d56;--accent:#08796a;--line:#d4dedd;--tint:#e4f2eb;--paper:#f5f6f1;--rust:#99451a;--peach:#fbefdf;font-family:"Segoe UI",Arial,sans-serif;font-size:16px;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0;border-top:5px solid var(--deep)}
+main{width:min(1080px,92vw);margin:0 auto;padding:30px 0 26px}
+header,footer,.flex,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+.logo,.tag,.eyebrow,th,.key{font-weight:700;font-size:.73rem;letter-spacing:.105em;text-transform:uppercase}
+.logo{display:inline-flex;gap:13px;align-items:center}
+.mark{display:inline-flex;align-items:flex-end;gap:3px;height:23px}.mark i{width:6px;height:12px;background:var(--deep)}.mark i:nth-child(2){height:22px}.mark i:last-child{height:16px;background:#c2753e}
+.tag,.eyebrow{color:var(--deep)}.tag{font-family:Consolas,monospace;letter-spacing:.07em;font-size:.8rem}
+h1,h2,h3,p{margin:0}h1,.serif{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}h1{font-size:clamp(2.3rem,5vw,4rem);line-height:1.06;margin:27px 0 13px}h2{font-size:1.26rem;letter-spacing:-.025em;line-height:1.26}h3{font-size:1rem;line-height:1.25}
+p,li{line-height:1.55}p{color:var(--muted)}strong,b{color:var(--ink)}.intro{font-size:1.065rem;max-width:800px;margin-bottom:26px}
+a{color:var(--deep);text-underline-offset:3px}button,select,textarea,input{font:inherit;color:var(--ink)}
+button,.btn,select{cursor:pointer;display:inline-flex;align-items:center;background:#fff;padding:10px 15px;border:1px solid #bfcfcd;border-radius:7px;font-weight:600;font-size:.92rem;text-decoration:none}
+button:hover,.btn:hover,select:hover{background:var(--tint);border-color:var(--accent)}
+button.main,.btn.main,button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+button.main:hover,.btn.main:hover{background:#06483f}
+:focus-visible{outline:3px solid #ca802d;outline-offset:3px}
+textarea,input,select{width:100%;padding:12px 13px;line-height:1.5;background:#fcfdfb;border:1px solid #b6c7c7;border-radius:7px}
+textarea{resize:vertical;margin:7px 0;vertical-align:top}label{display:block;font-size:.93rem;font-weight:600}label textarea{font-weight:400;font-size:.975rem}select{width:auto;max-width:100%}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.7vw,28px);min-width:0}
+.stack>*+*{margin-top:17px}.gap{margin-top:18px}
+.note{background:var(--tint);padding:15px 18px;border-left:3px solid var(--accent);color:var(--deep);border-radius:0 6px 6px 0;line-height:1.5}
+.note.warn{background:var(--peach);color:#81451e;border-color:#c27837}
+.small,footer{font-size:.875rem;line-height:1.5;color:var(--muted)}
+footer{margin-top:24px;border-top:1px solid var(--line);padding:19px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.pill{display:inline-block;background:var(--tint);color:var(--deep);padding:5px 9px;border-radius:5px;font-size:.84rem;font-weight:600}
+.chips button{padding:7px 11px;font-size:.825rem}.pale{background:#eff3f4;color:#445d6a}
+.key{color:var(--muted);font-size:.73rem}.num{font-size:clamp(1.5rem,3vw,2rem);font-weight:650;letter-spacing:-.035em;line-height:1.25}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-bottom:1px solid var(--line);padding:0 0 20px;margin:0 0 21px}.stats .num{margin-top:6px}.pos{color:var(--accent)}.neg{color:var(--rust)}
+hr{height:1px;border:0;background:var(--line);margin:20px 0}
+.row{display:grid;grid-template-columns:110px 1fr 66px;align-items:center;gap:10px;font-size:.9rem}.row+.row{margin-top:10px}
+.track{background:#edf2f2;overflow:hidden;height:10px;border-radius:3px}.fill{height:100%;background:var(--accent);border-radius:3px}
+.row>:last-child{text-align:right}.flex h2{max-width:100%}
+.overflow{max-width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:.92rem}td,th{padding:12px 9px;border-bottom:1px solid #e2e8e8}td:first-child,th:first-child{padding-left:0}td:last-child,th:last-child{padding-right:1px}tr:last-child td{border-bottom:0}th{font-size:.7rem;letter-spacing:.06em;color:var(--muted)}
+details{margin-top:17px}summary{cursor:pointer;color:var(--deep);font-weight:650;line-height:1.5}details[open] summary{margin-bottom:13px}img{display:block;width:100%;height:auto}
+@media(max-width:760px){main{width:93vw;padding-top:18px}.grid{grid-template-columns:1fr}.stats{gap:12px;grid-template-columns:1fr 1fr}.stats .num{font-size:1.48rem}.tag{font-size:.7rem}.logo{font-size:.66rem;gap:9px}header{gap:8px}.row{grid-template-columns:100px 1fr 56px}h1{margin-top:20px}.panel{padding:16px}.intro{font-size:1rem}th,td{font-size:.82rem;padding:10px 5px}.flex{gap:10px}.line{gap:7px}select{font-size:1rem}textarea{font-size:1rem}}
+@media print{body{border:none}main{padding:0;width:100%}.panel{break-inside:avoid}.noprint,button,details:not([open]){display:none}h1{font-size:36px}*{print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><div class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Future Interns &nbsp; / &nbsp; Machine learning</div><span class="tag">FUTURE_ML_02</span></header>
+<h1>Support ticket triage</h1><p class="intro">Enter an English customer message. Two models suggest where it should go and how urgently it needs attention.</p>
+<script src="outputs/demo.js"></script>
+<style>
+#ticket{min-height:162px;font-size:1rem}
+#decision .num{font-size:1.62rem;margin-top:6px;text-transform:capitalize}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#top>div{margin-bottom:15px}#explain{font-size:.86rem}#outputs{min-height:220px}.choices{display:flex;flex-wrap:wrap;gap:6px}.choices button{padding:7px 10px;font-size:.855rem}#decision{align-self:stretch}.key{line-height:1.4}
+</style>
+<div class="grid">
+ <section class="panel stack">
+ <div class="flex"><h2>Incoming ticket</h2><span class="tag">English</span></div>
+ <p class="small">Try an example or write a message without personal details.</p>
+ <div class="choices" id="examples"></div>
+ <label>Subject and message<textarea id="ticket" rows="6" maxlength="7000" placeholder="Describe the issue here"></textarea></label>
+ <div class="flex"><button class="main" id="classify">Classify ticket</button><button id="clear">Clear</button></div>
+ <p class="small">You can also press Ctrl + Enter. The message stays in this tab.</p>
+ </section>
+ <section class="panel stack" id="decision" aria-live="polite">
+ <h2>Suggested routing</h2>
+ <div id="outputs" class="stack"></div>
+ </section>
+</div>
+<section class="panel gap stack">
+<div class="flex"><h2>Test results</h2><span class="tag">3,257 held-out tickets</span></div>
+<div class="overflow"><table>
+<thead><tr><th>Prediction</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>Macro F1</th></tr></thead>
+<tbody><tr><td>Category</td><td><b>74.1%</b></td><td>72.4%</td><td>57.8%</td><td>63.1%</td></tr>
+<tr><td>Priority</td><td><b>60.2%</b></td><td>59.2%</td><td>58.7%</td><td>58.9%</td></tr></tbody>
+</table></div>
+<p class="small">Precision, recall and F1 give each class equal weight. The models use TF-IDF words and word pairs. The bars above show relative model scores for the message, which can be overconfident.</p>
+<p class="note warn">The priority model missed 486 of 1,265 high-priority tickets. Review critical cases independently and keep an escalation route available.</p>
+<details><summary>See both confusion matrices</summary><img src="outputs/confusion.png" alt="Confusion matrices for seven support categories and three priority levels"></details>
+</section>
+<script>
+const d=window.REPORT, get=id=>document.getElementById(id), vocabulary=new Map(d.terms.map((w,i)=>[w,i]));
+const stop=new Set(d.stop), mask=new RegExp(d.mask,'g');
+function vector(text){
+ const words=(text.toLowerCase().replace(mask,' ').match(/[a-z]{2,}/g)||[]).filter(w=>!stop.has(w));
+ const grams=words.concat(words.slice(1).map((w,i)=>words[i]+' '+w));
+ let counts=new Map();
+ for(const w of grams){let j=vocabulary.get(w); if(j!==undefined)counts.set(j,1+(counts.get(j)||0));}
+ let x=Array.from(counts,([j,n])=>[j,(1+Math.log(n))*d.idf[j]]);
+ const norm=Math.sqrt(x.reduce((s,p)=>s+p[1]*p[1],0));
+ return x.map(([j,v])=>[j,v/norm]);
+}
+function probabilities(model,x){
+ const z=model.bias.map((b,k)=>b+x.reduce((s,[j,v])=>s+v*model.weights[k][j],0));
+ const exp=z.map(s=>Math.exp(s-Math.max(...z))),total=exp.reduce((s,v)=>s+v,0);
+ return model.labels.map((label,i)=>({label,p:exp[i]/total})).sort((a,b)=>b.p-a.p);
+}
+function predict(text){
+ const x=vector(text); if(!x.length)return null;
+ const cat=probabilities(d.category,x),pri=probabilities(d.priority,x);
+ const flag=pri[0].label==='high'||Math.min(cat[0].p,pri[0].p)<d.threshold;
+ return {cat,pri,flag};
+}
+function rows(arr){
+ return arr.map(v=>'<div class="row"><span style="text-transform:capitalize">'+v.label+'</span><div class="track"><div class="fill" style="width:'+100*v.p+'%"></div></div><b>'+(100*v.p).toFixed(1)+'%</b></div>').join('');
+}
+function show(){
+ const out=get('outputs'), result=predict(get('ticket').value);
+ if(!result){out.innerHTML='<p class="note warn">No recognized terms. Ask the customer for more details before choosing a queue.</p>';return;}
+ const {cat,pri,flag}=result;
+ const message=pri[0].label==='high'?'High priority suggested. Ask an agent to check this promptly.':flag?'Review suggested. At least one top score is below 60%.':'Both top scores are at least 60%. Confirm the suggested labels before routing.';
+ out.innerHTML='<div class="pair"><div><div class="key">Category</div><div class="num">'+cat[0].label+'</div></div><div><div class="key">Priority</div><div class="num">'+pri[0].label+'</div></div></div><div class="note '+(flag?'warn':'')+'">'+message+'</div><h3>Top three categories</h3><div>'+rows(cat.slice(0,3))+'</div><h3>Priority scores</h3><div>'+rows(pri)+'</div>';
+}
+const examples={
+ 'Invoice':'I need a copy of my invoice for the last billing cycle. Could you send me an itemized statement of my payments?',
+ 'Outage':'Critical service outage. Our entire network is down and all users have lost access. Production is halted. We need immediate assistance to restore service.',
+ 'Return':'The package arrived damaged. Can I return it for a replacement? Please share the return process and a shipping label.',
+ 'Training':'Could you share information about employee training and upcoming professional development workshops for new hires?'
+};
+for(const [k,v] of Object.entries(examples)){
+ let b=document.createElement('button');b.textContent=k;b.onclick=()=>{get('ticket').value=v;show()};get('examples').append(b);
+}
+get('ticket').oninput=()=>get('outputs').innerHTML='<p>Classify the edited ticket to update its suggestions.</p>';
+get('ticket').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')show()};
+get('classify').onclick=show;
+get('clear').onclick=()=>{get('ticket').value='';get('ticket').focus();get('outputs').innerHTML='<p>Enter a message to see its suggested category and priority.</p>';};
+get('ticket').value=examples.Outage;show();
+</script>
+
+<footer><a href="README.md">Project notes</a><a href="outputs/confusion.png">View chart</a><span>Offline demo &nbsp; / &nbsp; No data sent</span></footer>
+</main></body></html>
